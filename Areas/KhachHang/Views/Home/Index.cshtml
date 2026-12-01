@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+    ViewData["FullWidth"] = true;
+
+    var slides = new[]
+    {
+        new { Kicker = "Bộ sưu tập mới", Title = "Bước đi tự tin cùng QuanAoShop", Text = "Áo thun, sơ mi, quần jean, váy đầm, áo khoác... đủ kiểu để bạn chọn.", Grad = "#025f8f,#0297DE" },
+        new { Kicker = "Dễ chọn, dễ mặc", Title = "Đủ size cho mọi dáng người", Text = "Thông tin giá, size và số lượng còn lại hiển thị rõ trên từng sản phẩm.", Grad = "#a3236f,#D83995" },
+        new { Kicker = "Mua sắm tiện lợi", Title = "Giao hàng nhanh, đổi trả dễ dàng", Text = "Chọn sản phẩm, thêm vào giỏ và đặt hàng chỉ với vài bước.", Grad = "#0297DE,#D83995" }
+    };
+}
+
+<section class="banner" aria-roledescription="carousel" aria-label="Banner giới thiệu">
+    <div class="slides">
+        @for (var i = 0; i < slides.Length; i++)
+        {
+            var s = slides[i];
+            var img = Url.Content("~/images/banner/banner" + (i + 1) + ".jpg");
+            <div class="slide" style="background-image:url('@img'),linear-gradient(120deg,@s.Grad)">
+                <div class="slide-cap">
+                    <span class="kick">@s.Kicker</span>
+                    <h1>@s.Title</h1>
+                    <p>@s.Text</p>
+                    <a class="btn btn-primary" asp-controller="SanPham" asp-action="Index">Mua sắm ngay</a>
+                </div>
+            </div>
+        }
+    </div>
+    <button type="button" class="bn-arrow bn-prev" aria-label="Banner trước">‹</button>
+    <button type="button" class="bn-arrow bn-next" aria-label="Banner sau">›</button>
+    <div class="bn-dots">
+        @for (var i = 0; i < slides.Length; i++)
+        {
+            <button type="button" aria-label="Banner @(i + 1)"></button>
+        }
+    </div>
+</section>
+
+<div class="container">
+    <section class="intro">
+        <h2>Về QuanAoShop</h2>
+        <p class="lead">
+            QuanAoShop là website bán quần áo trực tuyến, tập trung vào những mẫu dễ mặc, dễ phối và giá hợp lý.
+            Bạn có thể xem sản phẩm theo danh mục, chọn size, thêm vào giỏ hàng và đặt hàng ngay trên website.
+        </p>
+        <div class="features">
+            <div class="feature"><b>Mẫu dễ phối</b>Kiểu dáng gọn gàng, dễ kết hợp thành nhiều bộ trang phục.</div>
+            <div class="feature"><b>Thông tin rõ ràng</b>Giá bán, size và số lượng tồn kho hiển thị ngay trên từng sản phẩm.</div>
+            <div class="feature"><b>Đặt hàng đơn giản</b>Thêm vào giỏ, điền thông tin giao hàng và theo dõi đơn của bạn.</div>
+        </div>
+        <a class="btn btn-primary" asp-controller="SanPham" asp-action="Index">Xem tất cả sản phẩm</a>
+    </section>
+</div>

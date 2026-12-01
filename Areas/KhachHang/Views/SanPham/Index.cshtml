@@ -1,0 +1,44 @@
+@model SanPhamListVM
+@{
+    ViewData["Title"] = Model.TenDanhMuc ?? "Sản phẩm";
+    var sorts = new (string Value, string Text)[]
+    {
+        ("", "Mới nhất"),
+        ("gia-tang", "Giá tăng dần"),
+        ("gia-giam", "Giá giảm dần"),
+        ("ten", "Tên A → Z")
+    };
+}
+
+<h2 class="section-title">@(Model.TenDanhMuc ?? "Tất cả sản phẩm")</h2>
+
+<form class="filterbar" asp-controller="SanPham" asp-action="Index" method="get">
+    @if (Model.MaDanhMuc.HasValue)
+    {
+        <input type="hidden" name="maDanhMuc" value="@Model.MaDanhMuc" />
+    }
+    <input type="text" name="keyword" value="@Model.Keyword" placeholder="Lọc theo tên / thương hiệu..." />
+    <select name="sort">
+        @foreach (var s in sorts)
+        {
+            <option value="@s.Value" selected="@(s.Value == (Model.Sort ?? ""))">@s.Text</option>
+        }
+    </select>
+    <button type="submit" class="btn btn-primary btn-sm">Áp dụng</button>
+    <a class="btn btn-ghost btn-sm" asp-action="Index">Xóa lọc</a>
+</form>
+
+@if (Model.Items.Count == 0)
+{
+    <div class="empty"><p class="muted">Không có sản phẩm nào phù hợp.</p></div>
+}
+else
+{
+    <p class="muted">@Model.Items.Count sản phẩm</p>
+    <div class="grid">
+        @foreach (var g in Model.Items)
+        {
+            <partial name="_SanPhamCard" model="g" />
+        }
+    </div>
+}

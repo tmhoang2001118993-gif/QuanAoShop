@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Liên hệ";
+    bool daGui = ViewBag.DaGui == true;
+}
+
+<h2 class="section-title center">Liên hệ với chúng tôi</h2>
+
+<form class="form narrow" asp-controller="Home" asp-action="Contact" method="post">
+    <label>Email</label>
+    <input type="email" name="email" value="@ViewBag.Email" required />
+
+    <label>Thông tin liên hệ</label>
+    <textarea name="noidung" rows="5" required>@ViewBag.NoiDung</textarea>
+
+    <button type="submit" class="btn btn-primary">Gửi</button>
+</form>
+
+@if (daGui)
+{
+    <div class="result narrow">
+        <h3>Kết quả bạn đã nhập</h3>
+        <p><b>Email:</b> @ViewBag.Email</p>
+        <p><b>Thông tin:</b> @ViewBag.NoiDung</p>
+    </div>
+}

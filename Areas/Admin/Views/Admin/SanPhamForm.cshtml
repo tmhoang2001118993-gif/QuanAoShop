@@ -1,0 +1,74 @@
+@model SanPham
+@{
+    var tieuDe = ViewBag.TieuDe as string ?? "Sản phẩm";
+    ViewData["Title"] = tieuDe;
+    bool laSua = Model.MaSanPham > 0;
+    var formAction = laSua ? "SanPhamEdit" : "SanPhamCreate";
+}
+
+
+<h2 class="section-title">@tieuDe</h2>
+
+<form class="form" asp-action="@formAction" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="field-err"></div>
+    <input type="hidden" asp-for="MaSanPham" />
+    <input type="hidden" asp-for="AnhBia" />
+
+    <div class="form-grid">
+        <div>
+            <label asp-for="TenSanPham">Tên sản phẩm</label>
+            <input asp-for="TenSanPham" />
+            <span asp-validation-for="TenSanPham" class="field-err"></span>
+        </div>
+        <div>
+            <label asp-for="ThuongHieu">Thương hiệu</label>
+            <input asp-for="ThuongHieu" />
+            <span asp-validation-for="ThuongHieu" class="field-err"></span>
+        </div>
+        <div>
+            <label asp-for="MaDanhMuc">Danh mục</label>
+            <select asp-for="MaDanhMuc" asp-items="ViewBag.DanhMuc">
+                <option value="0">-- Chọn danh mục --</option>
+            </select>
+            <span asp-validation-for="MaDanhMuc" class="field-err"></span>
+        </div>
+        <div>
+            <label asp-for="GiaBan">Giá bán (₫)</label>
+            <input asp-for="GiaBan" type="number" step="1000" min="0" />
+            <span asp-validation-for="GiaBan" class="field-err"></span>
+        </div>
+        <div>
+            <label asp-for="Sizes">Các size (cách nhau dấu phẩy)</label>
+            <input asp-for="Sizes" placeholder="S,M,L,XL" />
+            <span asp-validation-for="Sizes" class="field-err"></span>
+        </div>
+        <div>
+            <label asp-for="SoLuongTon">Số lượng tồn kho</label>
+            <input asp-for="SoLuongTon" type="number" min="0" />
+            <span asp-validation-for="SoLuongTon" class="field-err"></span>
+        </div>
+    </div>
+
+    <label asp-for="MoTa">Mô tả</label>
+    <textarea asp-for="MoTa" rows="4"></textarea>
+
+    <label>Ảnh sản phẩm (.jpg, .png, .webp, .gif — tối đa 3 MB)</label>
+    @if (laSua)
+    {
+        <div class="current-img">
+            <img class="thumb lg" src="@Fmt.Img(Model.AnhBia)" alt="" onerror="this.onerror=null;this.src='/images/sanpham/no-image.svg'" />
+            <small class="muted">Ảnh hiện tại — chọn file mới nếu muốn thay.</small>
+        </div>
+    }
+    <input type="file" name="anh" accept=".jpg,.jpeg,.png,.webp,.gif" />
+
+    <div class="checks">
+        <label class="check"><input asp-for="Moi" /> Đánh dấu “Mới” (hiện ở trang chủ)</label>
+        <label class="check"><input asp-for="Hien" /> Hiển thị cho khách hàng</label>
+    </div>
+
+    <div class="buy-row">
+        <button type="submit" class="btn btn-primary">Lưu</button>
+        <a class="btn btn-ghost" asp-action="SanPhamList">Hủy</a>
+    </div>
+</form>

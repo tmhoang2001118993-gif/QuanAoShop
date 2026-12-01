@@ -1,0 +1,13 @@
+@model DonHang
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<div class="empty success">
+    <div class="tick">✓</div>
+    <h2>Đặt hàng thành công!</h2>
+    <p>Mã đơn hàng của bạn: <b>#@Model.MaDH</b> — Tổng tiền: <b>@Fmt.Vnd(Model.TongTien)</b></p>
+    <p class="muted">Chúng tôi sẽ liên hệ xác nhận qua số @Model.SDT trong thời gian sớm nhất.</p>
+    <a class="btn btn-primary" asp-action="Detail" asp-route-id="@Model.MaDH">Xem đơn hàng</a>
+    <a class="btn btn-ghost" asp-controller="Home" asp-action="Index">Về trang chủ</a>
+</div>

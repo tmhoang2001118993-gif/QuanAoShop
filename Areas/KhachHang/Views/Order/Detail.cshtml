@@ -1,0 +1,53 @@
+@model DonHang
+@{
+    ViewData["Title"] = "Đơn hàng #" + Model.MaDH;
+}
+
+<h2 class="section-title">Đơn hàng #@Model.MaDH</h2>
+
+<div class="info-box">
+    <p><b>Ngày đặt:</b> @Fmt.Date(Model.NgayDat)</p>
+    <p><b>Trạng thái:</b> <span class="status @Fmt.StatusClass(Model.TrangThai)">@Model.TrangThai</span></p>
+    <p><b>Người nhận:</b> @Model.TenNguoiNhan — @Model.SDT</p>
+    <p><b>Địa chỉ:</b> @Model.DiaChi</p>
+    @if (!string.IsNullOrWhiteSpace(Model.GhiChu))
+    {
+        <p><b>Ghi chú:</b> @Model.GhiChu</p>
+    }
+</div>
+
+<table class="table">
+    <thead>
+        <tr><th>Sản phẩm</th><th>Size</th><th class="num">Đơn giá</th><th>SL</th><th class="num">Thành tiền</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var ct in Model.ChiTiet)
+        {
+            <tr>
+                <td>
+                    <div class="line">
+                        <img class="thumb" src="@Fmt.Img(ct.AnhBia)" alt="" onerror="this.onerror=null;this.src='/images/sanpham/no-image.svg'" />
+                        <a asp-controller="SanPham" asp-action="Details" asp-route-id="@ct.MaSanPham">@ct.TenSanPham</a>
+                    </div>
+                </td>
+                <td>@ct.Size</td>
+                <td class="num">@Fmt.Vnd(ct.DonGia)</td>
+                <td>@ct.SoLuong</td>
+                <td class="num">@Fmt.Vnd(ct.DonGia * ct.SoLuong)</td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr><td colspan="4" class="num"><b>Tổng cộng</b></td><td class="num"><b>@Fmt.Vnd(Model.TongTien)</b></td></tr>
+    </tfoot>
+</table>
+
+<div class="cart-foot">
+    <a class="btn btn-ghost" asp-action="History">← Danh sách đơn</a>
+    @if (Model.TrangThai == TrangThaiDH.ChoXuLy)
+    {
+        <form asp-action="Cancel" asp-route-id="@Model.MaDH" method="post" class="inline">
+            <button type="submit" class="btn btn-danger">Hủy đơn hàng</button>
+        </form>
+    }
+</div>

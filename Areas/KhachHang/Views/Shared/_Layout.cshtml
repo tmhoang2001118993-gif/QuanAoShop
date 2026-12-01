@@ -1,0 +1,132 @@
+@inject DanhMucService DanhMucSvc
+@inject CartService Cart
+@{
+    List<DanhMuc> dsDanhMuc;
+    try { dsDanhMuc = DanhMucSvc.DanhSach(); }
+    catch { dsDanhMuc = new List<DanhMuc>(); }
+
+    var userName = Context.Session.GetString("UserName");
+    var role = Context.Session.GetString("Role");
+    var dangNhap = Context.Session.GetInt32("UserId") != null;
+    var soTrongGio = Cart.Count();
+    var fullWidth = ViewData["FullWidth"] != null;
+
+    var ctl = (ViewContext.RouteData.Values["controller"] as string) ?? "";
+    var act = (ViewContext.RouteData.Values["action"] as string) ?? "";
+    string Cls(string c, string a = "") =>
+        string.Equals(ctl, c, StringComparison.OrdinalIgnoreCase) &&
+        (a == "" || string.Equals(act, a, StringComparison.OrdinalIgnoreCase)) ? "on" : "";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - QuanAoShop</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="strip">
+        <div class="container">
+            <span>Hotline: 0900 000 000 &nbsp;·&nbsp; Thời trang chính hãng</span>
+            <div class="acc">
+                @if (dangNhap)
+                {
+                    <span>Xin chào, <b>@userName</b></span>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="inline">
+                        <button type="submit" class="linkbtn">Đăng xuất</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                    <a asp-controller="Account" asp-action="Register">Đăng ký</a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <header class="topbar">
+        <div class="container topbar-in">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark">G</span>
+                <span><b>QuanAoShop</b><small>Thời trang chính hãng</small></span>
+            </a>
+
+            <button class="burger" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mainmenu">☰</button>
+
+            <nav class="mainmenu" id="mainmenu" aria-label="Menu chính">
+                <a class="@(Cls("Home", "Index"))" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                <div class="has-sub">
+                    <a class="@(Cls("SanPham"))" asp-controller="SanPham" asp-action="Index">Sản phẩm ▾</a>
+                    @if (dsDanhMuc.Count > 0)
+                    {
+                        <div class="sub">
+                            <a asp-controller="SanPham" asp-action="Index">Tất cả sản phẩm</a>
+                            @foreach (var dm in dsDanhMuc)
+                            {
+                                <a asp-controller="SanPham" asp-action="Index" asp-route-maDanhMuc="@dm.MaDanhMuc">@dm.TenDanhMuc</a>
+                            }
+                        </div>
+                    }
+                </div>
+                @if (dangNhap && role != "Admin")
+                {
+                    <a class="@(Cls("Order"))" asp-controller="Order" asp-action="History">Đơn hàng của tôi</a>
+                }
+                <a class="@(Cls("Home", "Contact"))" asp-controller="Home" asp-action="Contact">Liên hệ</a>
+                @if (role == "Admin")
+                {
+                    <a class="admin-link" asp-area="Admin" asp-controller="Admin" asp-action="Index">Quản trị</a>
+                }
+            </nav>
+
+            <form class="searchbox" asp-controller="Home" asp-action="Search" method="get" role="search">
+                <input type="text" name="keyword" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm" value="@Context.Request.Query["keyword"]" />
+                <button type="submit" aria-label="Tìm kiếm">🔍</button>
+            </form>
+
+            <a class="cart-link" asp-controller="Cart" asp-action="Index" aria-label="Giỏ hàng">🛒<span class="pill">@soTrongGio</span></a>
+        </div>
+    </header>
+
+    <main class="@(fullWidth ? "main-wide" : "container main")">
+        @if (TempData["Msg"] != null || TempData["Err"] != null)
+        {
+            <div class="@(fullWidth ? "container pt" : "")">
+                @if (TempData["Msg"] != null)
+                {
+                    <div class="flash ok">@TempData["Msg"]</div>
+                }
+                @if (TempData["Err"] != null)
+                {
+                    <div class="flash err">@TempData["Err"]</div>
+                }
+            </div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-in">
+            <div>
+                <b>QuanAoShop</b>
+                <p>Website bán quần áo: áo thun, sơ mi, quần jean, váy đầm, áo khoác... đủ size, giao hàng nhanh, đổi trả dễ dàng.</p>
+            </div>
+            <div>
+                <b>Điều hướng</b>
+                <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+                <a asp-controller="SanPham" asp-action="Index">Sản phẩm</a>
+                <a asp-controller="Home" asp-action="Contact">Liên hệ</a>
+            </div>
+            <div>
+                <b>Liên hệ</b>
+                <p>Hotline: 0900 000 000</p>
+            </div>
+        </div>
+        <div class="copy">© @DateTime.Now.Year QuanAoShop — Đồ án Lập trình Web</div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

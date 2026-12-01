@@ -1,0 +1,41 @@
+@model List<DanhMuc>
+@{
+    ViewData["Title"] = "Quản lý danh mục";
+}
+
+
+<h2 class="section-title">Quản lý danh mục</h2>
+
+<form class="filterbar" asp-action="DanhMucSave" method="post">
+    <input type="hidden" name="maDanhMuc" value="0" />
+    <input type="text" name="tenDanhMuc" placeholder="Tên danh mục mới..." required />
+    <button type="submit" class="btn btn-primary btn-sm">+ Thêm danh mục</button>
+</form>
+
+<table class="table">
+    <thead>
+        <tr><th>Mã</th><th>Tên danh mục</th><th>Số sản phẩm đang bán</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.MaDanhMuc</td>
+                <td>
+                    <form class="inline" asp-action="DanhMucSave" method="post">
+                        <input type="hidden" name="maDanhMuc" value="@d.MaDanhMuc" />
+                        <input type="text" name="tenDanhMuc" value="@d.TenDanhMuc" required />
+                        <button type="submit" class="btn btn-ghost btn-sm">Lưu</button>
+                    </form>
+                </td>
+                <td>@d.SoSanPham</td>
+                <td>
+                    <form class="inline" asp-action="DanhMucDelete" asp-route-id="@d.MaDanhMuc" method="post"
+                          onsubmit="return confirm('Xóa danh mục này?');">
+                        <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

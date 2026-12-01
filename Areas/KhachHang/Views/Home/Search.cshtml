@@ -1,0 +1,26 @@
+@model List<SanPham>
+@{
+    ViewData["Title"] = "Tìm kiếm";
+    string keyword = ViewBag.Keyword as string ?? "";
+}
+
+<h2 class="section-title">Kết quả tìm kiếm cho: “@keyword”</h2>
+
+@if (string.IsNullOrWhiteSpace(keyword))
+{
+    <p class="muted">Hãy nhập từ khóa vào ô tìm kiếm phía trên.</p>
+}
+else if (Model.Count == 0)
+{
+    <p class="muted">Không tìm thấy sản phẩm nào phù hợp.</p>
+}
+else
+{
+    <p class="muted">Tìm thấy @Model.Count sản phẩm.</p>
+    <div class="grid">
+        @foreach (var g in Model)
+        {
+            <partial name="_SanPhamCard" model="g" />
+        }
+    </div>
+}

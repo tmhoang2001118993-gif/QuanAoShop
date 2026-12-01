@@ -1,0 +1,20 @@
+@model SanPham
+<a class="card" asp-controller="SanPham" asp-action="Details" asp-route-id="@Model.MaSanPham">
+    <div class="card-img">
+        <img src="@Fmt.Img(Model.AnhBia)" alt="@Model.TenSanPham" loading="lazy"
+             onerror="this.onerror=null;this.src='/images/sanpham/no-image.svg'" />
+        @if (Model.SoLuongTon <= 0)
+        {
+            <span class="badge out">Hết hàng</span>
+        }
+        else if (Model.Moi)
+        {
+            <span class="badge new">Mới</span>
+        }
+    </div>
+    <div class="card-body">
+        <div class="brand-name">@Model.ThuongHieu</div>
+        <div class="name">@Model.TenSanPham</div>
+        <div class="price">@Fmt.Vnd(Model.GiaBan)</div>
+    </div>
+</a>

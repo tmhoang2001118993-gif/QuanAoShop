@@ -1,0 +1,56 @@
+@{
+    var current = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    string Active(params string[] names) => names.Contains(current) ? "active" : "";
+    var userName = Context.Session.GetString("UserName");
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Quản trị QuanAoShop</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+    <aside class="sidebar">
+        <a class="sidebar-brand" asp-area="Admin" asp-controller="Admin" asp-action="Index">
+            <span class="brand-mark">G</span>
+            <span><b>QuanAoShop</b><small>Quản trị</small></span>
+        </a>
+        <nav class="sidebar-nav">
+            <a class="@Active("Index")" asp-area="Admin" asp-controller="Admin" asp-action="Index">Tổng quan</a>
+            <a class="@Active("SanPhamList", "SanPhamCreate", "SanPhamEdit")" asp-area="Admin" asp-controller="Admin" asp-action="SanPhamList">Sản phẩm</a>
+            <a class="@Active("DanhMucList")" asp-area="Admin" asp-controller="Admin" asp-action="DanhMucList">Danh mục</a>
+            <a class="@Active("DonHangList", "DonHangDetail")" asp-area="Admin" asp-controller="Admin" asp-action="DonHangList">Đơn hàng</a>
+        </nav>
+        <div class="sidebar-foot">
+            <a asp-area="KhachHang" asp-controller="Home" asp-action="Index">← Xem trang bán hàng</a>
+        </div>
+    </aside>
+
+    <div class="admin-main">
+        <header class="admin-top">
+            <span class="admin-title">Khu quản trị</span>
+            <div class="admin-user">
+                <span>Xin chào, <b>@userName</b></span>
+                <form asp-area="KhachHang" asp-controller="Account" asp-action="Logout" method="post" class="inline">
+                    <button type="submit" class="linkbtn">Đăng xuất</button>
+                </form>
+            </div>
+        </header>
+
+        <main class="admin-content">
+            @if (TempData["Msg"] != null)
+            {
+                <div class="flash ok">@TempData["Msg"]</div>
+            }
+            @if (TempData["Err"] != null)
+            {
+                <div class="flash err">@TempData["Err"]</div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+</body>
+</html>

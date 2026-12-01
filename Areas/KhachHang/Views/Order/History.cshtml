@@ -1,0 +1,34 @@
+@model List<DonHang>
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+}
+
+<h2 class="section-title">Đơn hàng của tôi</h2>
+
+@if (Model.Count == 0)
+{
+    <div class="empty">
+        <p class="muted">Bạn chưa có đơn hàng nào.</p>
+        <a class="btn btn-primary" asp-controller="SanPham" asp-action="Index">Mua sắm ngay</a>
+    </div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr><th>Mã đơn</th><th>Ngày đặt</th><th class="num">Tổng tiền</th><th>Trạng thái</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var d in Model)
+            {
+                <tr>
+                    <td>#@d.MaDH</td>
+                    <td>@Fmt.Date(d.NgayDat)</td>
+                    <td class="num">@Fmt.Vnd(d.TongTien)</td>
+                    <td><span class="status @Fmt.StatusClass(d.TrangThai)">@d.TrangThai</span></td>
+                    <td><a asp-action="Detail" asp-route-id="@d.MaDH">Chi tiết</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

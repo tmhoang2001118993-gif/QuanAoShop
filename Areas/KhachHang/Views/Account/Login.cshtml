@@ -1,0 +1,22 @@
+@model LoginVM
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<h2 class="section-title center">Đăng nhập</h2>
+
+<form class="form narrow" asp-controller="Account" asp-action="Login" method="post">
+    <input type="hidden" asp-for="ReturnUrl" />
+    <div asp-validation-summary="ModelOnly" class="field-err"></div>
+
+    <label asp-for="Email">Email</label>
+    <input asp-for="Email" autocomplete="email" />
+    <span asp-validation-for="Email" class="field-err"></span>
+
+    <label asp-for="MatKhau">Mật khẩu</label>
+    <input asp-for="MatKhau" type="password" autocomplete="current-password" />
+    <span asp-validation-for="MatKhau" class="field-err"></span>
+
+    <button type="submit" class="btn btn-primary">Đăng nhập</button>
+    <p class="muted">Chưa có tài khoản? <a asp-action="Register">Đăng ký ngay</a></p>
+</form>

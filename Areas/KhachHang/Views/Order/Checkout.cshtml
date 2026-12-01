@@ -1,0 +1,47 @@
+@model CheckoutVM
+@inject CartService Cart
+@{
+    ViewData["Title"] = "Đặt hàng";
+    var items = Cart.Items();
+}
+
+<h2 class="section-title">Xác nhận đơn hàng</h2>
+
+<div class="two-col">
+    <form class="form" asp-controller="Order" asp-action="Checkout" method="post">
+        <h3>Thông tin giao hàng</h3>
+        <div asp-validation-summary="ModelOnly" class="field-err"></div>
+
+        <label asp-for="TenNguoiNhan">Người nhận</label>
+        <input asp-for="TenNguoiNhan" />
+        <span asp-validation-for="TenNguoiNhan" class="field-err"></span>
+
+        <label asp-for="SDT">Số điện thoại</label>
+        <input asp-for="SDT" />
+        <span asp-validation-for="SDT" class="field-err"></span>
+
+        <label asp-for="DiaChi">Địa chỉ giao hàng</label>
+        <input asp-for="DiaChi" />
+        <span asp-validation-for="DiaChi" class="field-err"></span>
+
+        <label asp-for="GhiChu">Ghi chú (không bắt buộc)</label>
+        <textarea asp-for="GhiChu" rows="3"></textarea>
+        <span asp-validation-for="GhiChu" class="field-err"></span>
+
+        <p class="muted">Thanh toán khi nhận hàng (COD).</p>
+        <button type="submit" class="btn btn-primary">Đặt hàng</button>
+    </form>
+
+    <aside class="summary">
+        <h3>Đơn hàng của bạn</h3>
+        @foreach (var it in items)
+        {
+            <div class="sum-row">
+                <span>@it.TenSanPham <small class="muted">(size @it.Size) × @it.SoLuong</small></span>
+                <b>@Fmt.Vnd(it.DonGia * it.SoLuong)</b>
+            </div>
+        }
+        <div class="sum-row total-row"><span>Tổng cộng</span><b>@Fmt.Vnd(Cart.Total())</b></div>
+        <a asp-controller="Cart" asp-action="Index">← Sửa giỏ hàng</a>
+    </aside>
+</div>

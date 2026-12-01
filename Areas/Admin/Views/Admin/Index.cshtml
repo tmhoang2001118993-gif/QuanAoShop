@@ -1,0 +1,42 @@
+@model DashboardVM
+@{
+    ViewData["Title"] = "Quản trị";
+}
+
+
+<h2 class="section-title">Tổng quan cửa hàng</h2>
+
+<div class="stats">
+    <div class="stat"><span>Sản phẩm</span><b>@Model.SoSanPham</b></div>
+    <div class="stat"><span>Tổng đơn hàng</span><b>@Model.SoDon</b></div>
+    <div class="stat warn"><span>Đơn chờ xử lý</span><b>@Model.DonCho</b></div>
+    <div class="stat"><span>Khách hàng</span><b>@Model.SoKhach</b></div>
+    <div class="stat good"><span>Doanh thu (đơn hoàn thành)</span><b>@Fmt.Vnd(Model.DoanhThu)</b></div>
+</div>
+
+<h3>Đơn hàng mới nhất</h3>
+@if (Model.DonMoi.Count == 0)
+{
+    <p class="muted">Chưa có đơn hàng nào.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr><th>Mã</th><th>Khách hàng</th><th>Ngày đặt</th><th class="num">Tổng tiền</th><th>Trạng thái</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var d in Model.DonMoi)
+            {
+                <tr>
+                    <td>#@d.MaDH</td>
+                    <td>@d.TenKhach</td>
+                    <td>@Fmt.Date(d.NgayDat)</td>
+                    <td class="num">@Fmt.Vnd(d.TongTien)</td>
+                    <td><span class="status @Fmt.StatusClass(d.TrangThai)">@d.TrangThai</span></td>
+                    <td><a asp-action="DonHangDetail" asp-route-id="@d.MaDH">Xem</a></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,68 @@
+@inject CartService Cart
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    var items = Cart.Items();
+}
+
+<h2 class="section-title">Giỏ hàng của bạn</h2>
+
+@if (items.Count == 0)
+{
+    <div class="empty">
+        <p class="muted">Giỏ hàng đang trống.</p>
+        <a class="btn btn-primary" asp-controller="SanPham" asp-action="Index">Tiếp tục mua sắm</a>
+    </div>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Size</th>
+                <th class="num">Đơn giá</th>
+                <th>Số lượng</th>
+                <th class="num">Thành tiền</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < items.Count; i++)
+            {
+                var it = items[i];
+                <tr>
+                    <td>
+                        <div class="line">
+                            <img class="thumb" src="@Fmt.Img(it.AnhBia)" alt="" onerror="this.onerror=null;this.src='/images/sanpham/no-image.svg'" />
+                            <a asp-controller="SanPham" asp-action="Details" asp-route-id="@it.MaSanPham">@it.TenSanPham</a>
+                        </div>
+                    </td>
+                    <td>@it.Size</td>
+                    <td class="num">@Fmt.Vnd(it.DonGia)</td>
+                    <td>
+                        <form class="inline" asp-controller="Cart" asp-action="Update" method="post">
+                            <input type="hidden" name="index" value="@i" />
+                            <input class="qty sm" type="number" name="soLuong" value="@it.SoLuong" min="1" max="20" />
+                            <button type="submit" class="btn btn-ghost btn-sm">Cập nhật</button>
+                        </form>
+                    </td>
+                    <td class="num"><b>@Fmt.Vnd(it.DonGia * it.SoLuong)</b></td>
+                    <td>
+                        <form class="inline" asp-controller="Cart" asp-action="Remove" method="post">
+                            <input type="hidden" name="index" value="@i" />
+                            <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="cart-foot">
+        <a class="btn btn-ghost" asp-controller="SanPham" asp-action="Index">← Tiếp tục mua sắm</a>
+        <div class="total">
+            <span>Tổng cộng:</span> <b>@Fmt.Vnd(Cart.Total())</b>
+            <a class="btn btn-primary" asp-controller="Order" asp-action="Checkout">Đặt hàng</a>
+        </div>
+    </div>
+}

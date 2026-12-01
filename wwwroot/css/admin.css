@@ -1,0 +1,33 @@
+/* Layout riêng cho khu quản trị (Area Admin) */
+.admin-body { display: flex; min-height: 100vh; background: var(--bg); }
+
+.sidebar {
+    width: 230px; flex-shrink: 0; background: #111827; color: #e5e7eb;
+    display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh;
+}
+.sidebar-brand { display: flex; align-items: center; gap: 10px; padding: 18px 16px; color: #fff; border-bottom: 1px solid #1f2937; }
+.sidebar-brand:hover { text-decoration: none; }
+.sidebar-brand b { display: block; font-size: 17px; }
+.sidebar-brand small { display: block; color: #9ca3af; font-size: 12px; }
+.sidebar-nav { display: flex; flex-direction: column; padding: 12px 8px; gap: 2px; flex: 1; }
+.sidebar-nav a { padding: 10px 12px; border-radius: 8px; color: #d1d5db; font-weight: 600; }
+.sidebar-nav a:hover { background: #1f2937; text-decoration: none; color: #fff; }
+.sidebar-nav a.active { background: var(--accent); color: #fff; }
+.sidebar-foot { padding: 14px 16px; border-top: 1px solid #1f2937; font-size: 14px; }
+.sidebar-foot a { color: #9ca3af; }
+
+.admin-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.admin-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: #fff; border-bottom: 1px solid var(--line); padding: 14px 24px;
+}
+.admin-title { margin: 0; font-size: 20px; }
+.admin-user { display: flex; align-items: center; gap: 14px; font-size: 14px; }
+.admin-content { padding: 20px 24px 40px; }
+
+@media (max-width: 800px) {
+    .admin-body { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: static; }
+    .sidebar-nav { flex-direction: row; flex-wrap: wrap; }
+    .sidebar-foot { display: none; }
+}
